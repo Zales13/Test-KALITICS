@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div>
+        <a href="{{ path('app_Clocking_create') }}">Créer</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <td>{{ 'entity.Clocking.date'|trans }}</td>
+                <td>{{ 'entity.Clocking.clockingUser'|trans }}</td>
+                <td>{{ 'entity.Clocking.clockingProject'|trans }}</td>
+                <td>{{ 'entity.Clocking.duration'|trans }}</td>
+                <td>Actions</td>
+            </tr>
+        </thead>
+        <tbody>
+            {% for line in clockingLines %}
+                <tr>
+                    <td>{{ line.clocking.date|date }}</td>
+                    <td>{{ line.clocking.clockingUser.lastName }} {{ line.clocking.clockingUser.firstName }}</td>
+                    <td>{{ line.clockingProject.name }}</td>
+                    <td>{{ line.duration }}</td>
+                    <td>
+                        <a href="{{ path('app_Clocking_delete', {id: line.id}) }}">Supprimer</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
