@@ -1,19 +1,23 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <h1>Créer un ou plusieurs pointages</h1>
+    <div class="page-head">
+        <p class="page-head__eyebrow">Saisie</p>
+        <h1>Nouveau pointage</h1>
+        <div class="page-head__rule"></div>
+    </div>
 
     <div id="clocking-app"></div>
 
     <script type="application/json" id="clocking-users-data">{{ users|map(u => {id: u.id, label: u.lastName ~ ' ' ~ u.firstName})|json_encode|raw }}</script>
     <script type="application/json" id="clocking-projects-data">{{ projects|map(p => {id: p.id, label: p.name})|json_encode|raw }}</script>
-
-{% block javascripts %}    
 {% endblock %}
 
+{% block javascripts %}
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     {% verbatim %}
     <script>
+      document.addEventListener('DOMContentLoaded', function () {
         const users = JSON.parse(document.getElementById('clocking-users-data').textContent);
         const projects = JSON.parse(document.getElementById('clocking-projects-data').textContent);
 
@@ -115,26 +119,32 @@
                 };
             },
             template: `
-                <div>
+                <div class="form-card">
+                    <p class="page-head__hint">
+                        Sélectionnez un ou plusieurs collaborateurs et une date, puis
+                        ajoutez autant de lignes chantier/durée que nécessaire.
+                        Un pointage sera créé pour chaque collaborateur sélectionné,
+                        avec l'ensemble des lignes saisies.
+                    </p>
 
-                    <div v-if="errors.length" style="color:red;">
+                    <div v-if="errors.length" class="alert alert--error">
                         <ul>
                             <li v-for="error in errors">{{ error }}</li>
                         </ul>
                     </div>
-                    <div v-if="successMessage" style="color:green;">
+                    <div v-if="successMessage" class="alert alert--success">
                         {{ successMessage }}
                     </div>
 
                     <form @submit.prevent="submitForm">
-                        <fieldset>
+                        <fieldset class="field-group">
                             <legend>Date</legend>
                             <input type="date" v-model="date" required />
                         </fieldset>
 
-                        <fieldset>
+                        <fieldset class="field-group">
                             <legend>Collaborateur(s)</legend>
-                            <label v-for="user in users" :key="user.id" style="display:block;">
+                            <label v-for="user in users" :key="user.id" class="checkline">
                                 <input
                                     type="checkbox"
                                     :value="user.id"
@@ -145,9 +155,9 @@
                             </label>
                         </fieldset>
 
-                        <fieldset>
+                        <fieldset class="field-group">
                             <legend>Chantiers / durées</legend>
-                            <div v-for="(line, index) in lines" :key="index" style="margin-bottom:8px;">
+                            <div v-for="(line, index) in lines" :key="index" class="line-row">
                                 <select v-model="line.projectId" required>
                                     <option value="" disabled>Choisir un chantier</option>
                                     <option v-for="project in projects" :key="project.id" :value="project.id">
@@ -155,20 +165,23 @@
                                     </option>
                                 </select>
                                 <input type="number" min="1" max="10" v-model.number="line.duration" required />
-                                <button type="button" @click="removeLine(index)" :disabled="lines.length <= 1">
-                                    Supprimer la ligne
+                                <button type="button" class="btn btn--danger" @click="removeLine(index)" :disabled="lines.length <= 1">
+                                    Supprimer
                                 </button>
                             </div>
-                            <button type="button" @click="addLine">+ Ajouter un chantier</button>
+                            <button type="button" class="btn btn--ghost" @click="addLine">+ Ajouter un chantier</button>
                         </fieldset>
 
-                        <button type="submit" :disabled="submitting">
-                            {{ submitting ? "Création en cours..." : "Créer le(s) pointage(s)" }}
-                        </button>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn--primary" :disabled="submitting">
+                                {{ submitting ? "Création en cours..." : "Créer le(s) pointage(s)" }}
+                            </button>
+                        </div>
                     </form>
                 </div>
             `,
         }).mount('#clocking-app');
+      });
     </script>
     {% endverbatim %}
 {% endblock %}

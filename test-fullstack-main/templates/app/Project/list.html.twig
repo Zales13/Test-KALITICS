@@ -1,24 +1,36 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <table>
-        <thead>
-            <tr>
-                <td>{{ 'entity.Project.name'|trans }}</td>
-                <td>{{ 'entity.Project.address'|trans }}</td>
-                <td>{{ 'entity.Project.dateStart'|trans }}</td>
-                <td>{{ 'entity.Project.dateEnd'|trans }}</td>
-            </tr>
-        </thead>
-        <tbody>
-            {% for project in projects %}
+    <div class="page-head">
+        <p class="page-head__eyebrow">Registre</p>
+        <h1>Chantiers</h1>
+        <div class="page-head__rule"></div>
+    </div>
+
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
                 <tr>
-                    <td>{{ project.name }}</td>
-                    <td>{{ project.address }}</td>
-                    <td>{{ project.dateStart|date }}</td>
-                    <td>{{ project.dateEnd|date }}</td>
+                    <th>{{ 'entity.Project.name'|trans }}</th>
+                    <th>{{ 'entity.Project.address'|trans }}</th>
+                    <th>{{ 'entity.Project.dateStart'|trans }}</th>
+                    <th>{{ 'entity.Project.dateEnd'|trans }}</th>
                 </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {% for project in projects %}
+                    <tr>
+                        <td data-label="{{ 'entity.Project.name'|trans }}">{{ project.name }}</td>
+                        <td data-label="{{ 'entity.Project.address'|trans }}">{{ project.address }}</td>
+                        <td data-label="{{ 'entity.Project.dateStart'|trans }}" class="is-mono">{{ project.dateStart|date }}</td>
+                        <td data-label="{{ 'entity.Project.dateEnd'|trans }}" class="is-mono">{{ project.dateEnd|date }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="empty-state">Aucun chantier enregistré.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

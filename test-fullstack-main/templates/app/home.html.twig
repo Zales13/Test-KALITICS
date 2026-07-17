@@ -1,7 +1,13 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div>
+    <div class="page-head">
+        <p class="page-head__eyebrow">Chantier / Kalitics</p>
+        <h1>Bienvenue</h1>
+        <div class="page-head__rule"></div>
+    </div>
+
+    <div class="prose">
         {{ readmeContent|markdown_to_html }}
     </div>
 {% endblock %}

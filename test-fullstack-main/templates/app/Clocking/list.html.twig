@@ -1,31 +1,44 @@
 {% extends 'base.html.twig' %}
 
 {% block body %}
-    <div>
-        <a href="{{ path('app_Clocking_create') }}">Créer</a>
+    <div class="page-head">
+        <p class="page-head__eyebrow">Registre</p>
+        <h1>Pointages</h1>
+        <div class="page-head__rule"></div>
     </div>
-    <table>
-        <thead>
-            <tr>
-                <td>{{ 'entity.Clocking.date'|trans }}</td>
-                <td>{{ 'entity.Clocking.clockingUser'|trans }}</td>
-                <td>{{ 'entity.Clocking.clockingProject'|trans }}</td>
-                <td>{{ 'entity.Clocking.duration'|trans }}</td>
-                <td>Actions</td>
-            </tr>
-        </thead>
-        <tbody>
-            {% for line in clockingLines %}
+
+    <div class="table-toolbar">
+        <a class="btn btn--primary" href="{{ path('app_Clocking_create') }}">+ Nouveau pointage</a>
+    </div>
+
+    <div class="table-card">
+        <table class="data-table">
+            <thead>
                 <tr>
-                    <td>{{ line.clocking.date|date }}</td>
-                    <td>{{ line.clocking.clockingUser.lastName }} {{ line.clocking.clockingUser.firstName }}</td>
-                    <td>{{ line.clockingProject.name }}</td>
-                    <td>{{ line.duration }}</td>
-                    <td>
-                        <a href="{{ path('app_Clocking_delete', {id: line.id}) }}">Supprimer</a>
-                    </td>
+                    <th>{{ 'entity.Clocking.date'|trans }}</th>
+                    <th>{{ 'entity.Clocking.clockingUser'|trans }}</th>
+                    <th>{{ 'entity.Clocking.clockingProject'|trans }}</th>
+                    <th>{{ 'entity.Clocking.duration'|trans }}</th>
+                    <th>Actions</th>
                 </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {% for line in clockingLines %}
+                    <tr>
+                        <td data-label="{{ 'entity.Clocking.date'|trans }}" class="is-mono">{{ line.clocking.date|date }}</td>
+                        <td data-label="{{ 'entity.Clocking.clockingUser'|trans }}">{{ line.clocking.clockingUser.lastName }} {{ line.clocking.clockingUser.firstName }}</td>
+                        <td data-label="{{ 'entity.Clocking.clockingProject'|trans }}">{{ line.clockingProject.name }}</td>
+                        <td data-label="{{ 'entity.Clocking.duration'|trans }}"><span class="duration-badge">{{ line.duration }} h</span></td>
+                        <td data-label="Actions">
+                            <a class="btn btn--danger" href="{{ path('app_Clocking_delete', {id: line.id}) }}">Supprimer</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="empty-state">Aucun pointage enregistré pour le moment.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}

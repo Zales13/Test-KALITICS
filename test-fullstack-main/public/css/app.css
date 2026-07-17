@@ -1,0 +1,194 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background: #fff;
+    margin: 0;
+}
+
+.topbar {
+    background: #2c3e50;
+    padding: 12px 20px;
+}
+
+.topbar__inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.topbar__brand {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.topbar__brand small {
+    display: none;
+}
+
+nav.mainnav ul {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+}
+
+nav.mainnav a {
+    color: #fff;
+    text-decoration: none;
+}
+
+nav.mainnav a:hover {
+    text-decoration: underline;
+}
+
+
+.page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px;
+}
+
+.page-head h1 {
+    margin: 0 0 4px;
+    font-size: 1.6rem;
+}
+
+.page-head__eyebrow {
+    display: none;
+}
+
+.page-head__rule {
+    display: none;
+}
+
+.page-head__hint {
+    color: #555;
+    margin-bottom: 16px;
+}
+
+/* Boutons */
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f5f5f5;
+    color: #222;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.btn:hover {
+    background: #e9e9e9;
+}
+
+.btn--primary {
+    background: #2c7be5;
+    color: #fff;
+    border-color: #2c7be5;
+}
+
+.btn--primary:hover {
+    background: #2367c4;
+}
+
+.btn--danger {
+    color: #c0392b;
+    border-color: #c0392b;
+    background: #fff;
+}
+
+.btn--danger:hover {
+    background: #fbeae8;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.table-toolbar {
+    margin-bottom: 12px;
+}
+
+table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.data-table th,
+table.data-table td {
+    border: 1px solid #ddd;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+table.data-table th {
+    background: #f5f5f5;
+}
+
+.duration-badge {
+    background: #eee;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+.empty-state {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+}
+
+/* Formulaire */
+fieldset.field-group {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+}
+
+.checkline {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.line-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+input, select {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.form-actions {
+    margin-top: 16px;
+}
+
+.alert {
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.alert--error {
+    background: #fbeae8;
+    color: #c0392b;
+}
+
+.alert--success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+
+.prose {
+    max-width: 700px;
+}
